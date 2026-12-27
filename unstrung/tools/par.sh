@@ -1,0 +1,3 @@
+#!/bin/bash
+# run the bot with several seeds at once: par.sh mode seeds...
+m=$1;shift;D=out;for s in "$@";do (SEED=$s MAX=${MAX:-55} timeout 100 node tools/play.js $m > $D/r$s.txt 2>&1)& done;wait;for s in "$@";do echo "--- seed $s";tail -${TAIL:-3} $D/r$s.txt|cut -c1-420;done

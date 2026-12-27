@@ -1,0 +1,5 @@
+// real finger: sit on key 1, tap the printed "3", then play the whole tune by tapping numerals; does the gate open?
+require('./shot')(async p=>{const E=s=>p.evaluate(s=>__E(s),s);await p.tap('#bnew');await E("G.trans=null;enter('p1',{x:"+(process.env.X||3.2)+"*T,y:"+(process.env.Y||30.5)+"*T})");await p.waitForTimeout(900);
+const pt=async k=>JSON.parse(await E(`(()=>{const m=G.env.movers.filter(m=>m.k==='key')[${k-1}];return JSON.stringify([(m.pos.x-G.cam.x+G.vw/2)*390/G.vw,(m.pos.y-m.hh+30-G.cam.y+G.vh/2)*844/G.vh])})()`));
+const on=()=>E("G.P.n&&G.P.n.mover?G.P.n.mover.n+1:0");let out=[await on()];await E("G.hist.length=0");for(const k of [3,2,1,2,3]){const[x,y]=await pt(k);await p.touchscreen.tap(x,Math.min(y,838));await p.waitForTimeout(1500);out.push(await on())}
+console.log('stood on',out.join(' '),'| notes',await E("G.hist.join('')"));for(let i=0;i<2;i++){const[x,y]=await pt(3);await p.touchscreen.tap(x,Math.min(y,838));await p.waitForTimeout(700)}console.log('after re-taps',await E("G.hist.join('')+' lamb='+!!G.st.flags.lamb"))});

@@ -1,0 +1,3 @@
+require('./shot')(async(p,c)=>{await p.waitForTimeout(300);await p.tap('#bnew');await p.waitForTimeout(700);
+ console.log(await p.evaluate(()=>{const U=__U,P=U.G.P,r=U.pathTo(U.G.env,P.n,5*24,34.5*24);const L=U.G.env.loops[P.n.loop],i=L.indexOf(P.n);return JSON.stringify({len:r.path.length,miss:r.miss,n:[P.n.x/24,P.n.y/24,P.n.mat],around:[-6,-4,-2,0,2,4,6].map(k=>{const n=L[(i+k+L.length)%L.length];return [+(n.x/24).toFixed(1),+(n.y/24).toFixed(1),n.mat,+n.ny.toFixed(2)]}),legs:P.legs.map(l=>[l.x-P.x|0,l.y-P.y|0])})}));
+ await p.screenshot({path:'shots/z.png',clip:{x:110,y:740,width:180,height:100}})},{dsf:4});

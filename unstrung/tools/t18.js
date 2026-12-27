@@ -1,0 +1,10 @@
+const[,,W,H,o]=process.argv;const pw=require('playwright');(async()=>{const b=await pw.chromium.launch(),c=await b.newContext({viewport:{width:+W,height:+H},deviceScaleFactor:1,hasTouch:true,isMobile:true}),p=await c.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));await p.goto('file://'+__dirname+'/../out/test.html');const E=s=>p.evaluate(s=>__E(s),s);await p.waitForTimeout(300);
+await p.tap('#bnew');await E("G.trans=null;G.mode='play';for(const a in ABIL)G.st.ab[a]=1;for(const v of VORD){G.st.flags['v_'+v]=1;G.st.flags['s_'+v]=1}G.st.flags.sung=1;for(const r of Object.values(ROOMS)){G.st.seen[r.id]=1;for(let i=0;i<sibCount(r);i++)G.st.sibs.push(r.id+'.'+i)}G.st.sibs.push('title','map','quiet');0");
+const snap=n=>p.screenshot({path:`shots/v/${o}_${n}.png`});
+await E("G.st.sibs=G.st.sibs.filter(s=>!s.startsWith('o2.'));enter('h1',{x:4*T,y:30*T});openMap()");await p.waitForTimeout(500);await snap('map1');
+await E("closeMap();for(let i=0;i<sibCount(ROOMS.o2);i++)G.st.sibs.push('o2.'+i);openMap()");await p.waitForTimeout(400);await snap('map2');console.log(await E("$('mreg').innerText.replace(/\\n/g,' | ')+' total '+tally(G.st).reduce((a,r)=>a+r.n,0)+' map top->'+(MP.oy+MP.c*20|0)+' menu '+($('mstat').getBoundingClientRect().top|0)"));
+await E("closeMap()");console.log(await E("JSON.stringify(lastOnes(G))"));
+await E("UI.glT=.1;0");await p.waitForTimeout(2600);const g=await E("UI.gl&&[UI.gl.x,UI.gl.y,G.mode]");await snap('glass');const g2=await E("UI.gl&&[UI.gl.x,UI.gl.y]");if(g2)await p.touchscreen.tap(g2[0]*+W/(await E('G.vw')),g2[1]*+H/(await E('G.vh')));await p.waitForTimeout(400);console.log('glass',g,'have',await E("G.has('glass')+' '+G.st.sibs.length"),await E("JSON.stringify(lastOnes(G))"));await snap('done');
+for(const[r,at]of[['s1',"{x:18*T,y:30*T}"],['s3',"{door:ROOMS.s3.doors[0]}"]]){await E(`enter('${r}',${at})`);await p.waitForTimeout(1300);await snap(r);if(r==='s3'){await E("walkTo(18*T,30*T);0")}}
+await E("enter('s3',{x:13*T,y:30*T})");await p.waitForTimeout(900);await snap('s3b');
+console.log('errors',er);await b.close()})();

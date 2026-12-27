@@ -1,0 +1,1 @@
+const[,,r,d,out,ab]=process.argv;require('./shot')(async p=>{const E=s=>p.evaluate(s=>__E(s),s);await p.tap('#bnew');await E(`for(const a of '${ab||'swing'}'.split(','))G.st.ab[a]=1;G.st.flags.h_c2=1;G.trans=null;enter('${r}',{door:ROOMS.${r}.doors.find(d=>d.to==='${d}')})`);await p.waitForTimeout(800);await p.screenshot({path:'shots/v/'+out})});

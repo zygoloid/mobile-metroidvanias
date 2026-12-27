@@ -1,0 +1,7 @@
+{
+  "name": "unstrung",
+  "private": true,
+  "description": "A one-thumb phone metroidvania about a spider in a broken instrument",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "playwright": "*" }
+}

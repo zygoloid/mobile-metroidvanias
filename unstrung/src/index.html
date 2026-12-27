@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Unstrung</title>
+<meta name="claude:search" content="Unstrung is a one-thumb metroidvania for phones in portrait. You are a newly hatched spider inside a house-sized broken instrument: tap to crawl anywhere, drag to leap, and every leap leaves a thread you can walk on, trap insects with and hear as a note. Six aunts teach new movement, five bosses guard the voices of a generative score, and sixty-three lost sisters ride on your back.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0d0814"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>/*FONT*/
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0814;color:#fff3e0;font:17px/1.42 "IM Fell DW Pica","Iowan Old Style",Palatino,Georgia,serif;overscroll-behavior:none;touch-action:none;position:fixed;inset:0;width:100%}
+#c{position:absolute;top:0;touch-action:none;display:block}
+#ui{position:absolute;top:0;bottom:0;left:50%;width:var(--w,100%);transform:translateX(-50%);pointer-events:none;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:10px 14px;min-height:46px;pointer-events:auto;touch-action:manipulation}
+#hud{opacity:0;transition:opacity .4s}#hud.on{opacity:1}.mapon #cnt,.mapon #rt,.mapon #toast{visibility:hidden}.pale:not(.mapon) #hud{filter:brightness(.28) sepia(.6) hue-rotate(250deg) saturate(2)}.pale #rt{color:#5a2f4a;text-shadow:0 1px 8px #fff}
+#mapb{position:absolute;top:10px;right:8px;width:52px;height:52px;padding:8px;opacity:.9}#mapb svg{width:100%;height:100%;filter:drop-shadow(0 1px 3px #0008)}
+#cnt{position:absolute;top:20px;left:16px;display:flex;gap:14px;font-size:17px;text-shadow:0 1px 4px #000a}#cnt span{display:flex;gap:6px;align-items:center}#cnt svg{width:20px;height:20px}
+#rt{position:absolute;top:15%;left:0;right:0;text-align:center;opacity:0;text-shadow:0 2px 12px #000c}#rt.on{animation:rt 3.6s both}#ra{font-size:36px;line-height:1.1;font-style:italic}#rb{font-size:20px;font-style:italic;opacity:.9}
+@keyframes rt{0%{opacity:0;transform:translateY(8px)}14%,70%{opacity:1;transform:none}100%{opacity:0}}
+#toast{position:absolute;left:18px;right:18px;top:25%;text-align:center;opacity:0;transform:translateY(-8px);transition:.35s;text-shadow:0 1px 8px #000,0 0 22px #000}#toast.on{opacity:1;transform:none}#ta{font-size:26px;font-style:italic;color:#ffe2a6;line-height:1.15}#tb{font-size:17px}
+#toast.big{top:26%;padding:22px 20px;background:#160b1ee6;border-top:1px solid #ffd98a;border-bottom:1px solid #ffd98a;left:0;right:0}#toast.big #ta{font-size:34px}
+#boss{position:absolute;bottom:26px;left:0;right:0;text-align:center;opacity:0;transition:.4s;text-shadow:0 1px 6px #000}#boss.on{opacity:1}#bn{font-style:italic;font-size:21px}#bh{display:flex;justify-content:center;gap:9px;margin-top:4px}#bh i{width:13px;height:13px;border-radius:50%;background:#ffcf7a;box-shadow:0 0 10px #ffb347;transition:.3s}#bh i.x{background:none;box-shadow:inset 0 0 0 1.5px #ffcf7a88;transform:scale(.7)}
+#dlg{position:absolute;left:0;right:0;bottom:0;padding:18px 22px 30px;min-height:190px;background:#150a1cf2;border-top:2px solid var(--c);transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.9,.3,1);pointer-events:none}#dlg.on{transform:none;pointer-events:auto}
+#dn{font-size:23px;font-style:italic;color:var(--c);line-height:1.1}#ds{font-size:14px;opacity:.7;font-style:italic;margin-bottom:9px}#dt{font-size:19px;line-height:1.4;min-height:82px}#dmore{position:absolute;right:22px;bottom:16px;width:9px;height:9px;border-radius:50%;background:var(--c);animation:pu 1s infinite alternate}@keyframes pu{to{transform:scale(.4)}}
+#start{position:absolute;inset:0;display:none}#start.on{display:block}#sbox{position:absolute;left:0;right:0;bottom:0;padding:70px 10px 4.5%;background:linear-gradient(#140a1c00,#140a1ce8 45%);text-align:center;display:flex;flex-wrap:wrap;gap:0 22px;justify-content:center;text-shadow:0 1px 8px #000}#sbox button{font-size:27px;font-style:italic}#sbox #tnote{flex-basis:100%}#tnote{font-size:15px;font-style:italic;opacity:.85;min-height:22px}
+#menu{position:absolute;left:0;right:0;bottom:0;display:none;padding:12px 18px 20px;background:linear-gradient(#0d081400,#0d0814 14%);text-align:center}#menu.on{display:block}#mstat{font-size:16px;color:#ffe2a6;margin-top:10px}#mreg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 11px;font-size:13px;line-height:1.35;color:#cdbcc6;margin:3px 0 2px}#mreg i{display:inline-block;width:8px;height:8px;border-radius:3px;margin-right:4px}#mreg .all{color:#ffe2a6}#mrow{display:flex;justify-content:center;gap:8px}#mrow button{font-style:italic;font-size:21px}
+#opts{display:none;pointer-events:auto;background:#1b0f25;border-radius:14px;padding:12px;margin-bottom:6px;max-height:60vh;overflow:auto;touch-action:pan-y}#opts.on{display:block}#opts button{display:block;width:100%;font-style:italic}#mab{font-size:14.5px;line-height:1.4;padding:6px 8px 10px;border-bottom:1px solid #fff2;margin-bottom:4px;text-align:left}#mab b{font-weight:400;color:#ffe2a6;font-style:italic}
+#flash{position:absolute;inset:0;opacity:0}#flash.on{animation:fl .9s}@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+#saved{position:absolute;bottom:20px;right:20px;opacity:0;font-style:italic;font-size:15px;text-shadow:0 1px 5px #000}#saved.on{animation:rt 2s both}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="ui">
+ <div id="hud"><div id="cnt"><span><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5"><path d="M4 3h12M4 17h12M6 3c2 4 2 10 0 14M14 3c-2 4-2 10 0 14M7 7h6M7.4 10h5.2M7 13h6"/></svg><b id="sp" style="font-weight:400">0/8</b></span><span><svg viewBox="0 0 20 20" fill="none" stroke="#ffe2b8" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10.5" r="3.6" fill="#ffe2b8"/><path d="M7 9 3 5M6.6 11 2 11M7 13l-4 4M13 9l4-4M13.4 11 18 11M13 13l4 4"/></svg><b id="sb" style="font-weight:400">0</b></span></div>
+ <button id="mapb" aria-label="Map"><svg viewBox="0 0 36 36" fill="none" stroke="#fff3e0" stroke-width="1.7" stroke-linecap="round"><path d="M18 4v28M5 11l26 14M5 25l26-14M18 11l6 3.5v7L18 25l-6-3.5v-7zM18 5l11.5 6.5v13L18 31 6.500 24.500v-13z"/></svg></button></div>
+ <div id="rt"><div id="ra"></div><div id="rb"></div></div><div id="toast"><div id="ta"></div><div id="tb"></div></div>
+ <div id="boss"><div id="bn"></div><div id="bh"></div></div><div id="saved">kept safe</div><div id="flash"></div>
+ <div id="dlg"><div id="dn"></div><div id="ds"></div><div id="dt"></div><div id="dmore"></div></div>
+ <div id="menu"><div id="opts" class="scroll"><div id="mab"></div><button id="opull"></button><button id="osnd"></button><button id="obuz"></button><button id="ohome">go back to my last cradle</button></div><div id="mstat"></div><div id="mreg"></div><div id="mrow"><button id="mopt">what I know</button><button id="mclose">back</button></div></div>
+ <div id="start"><div id="sbox"><div id="tnote">a metroidvania for one thumb</div><button id="bcont">continue</button><button id="bnew">begin</button></div></div>
+</div>
+<script>
+/*JS*/
+</script></body></html>

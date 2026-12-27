@@ -1,0 +1,10 @@
+// enemy unit checks with real rules
+const fs=require('fs');require('./shot')(async p=>{await p.evaluate(()=>{self.__stop=1});console.log(await p.evaluate(()=>__E(`(()=>{const out=[];G.st=newSave();G.mode='play';const run=(s,cb)=>{for(let i=0;i<s*120;i++){G.rt+=1/120;G.hit=0;G.trans=null;G.P.inv=1;tick(1/120);const r=cb&&cb(i);if(r)return r}return 0};
+ for(const [t,room] of [['wasp','p6'],['beetle','p2'],['cricket','p3'],['moth','p4']]){let r=Object.values(ROOMS).find(r=>{if(r.rg==='silk')return 0;const b=new RB(r.w,r.h);r.f(b);return b.ents.some(e=>e.t===t)});
+  enter(r.id,{x:9*T,y:30*T});G.st.legs=3;const e=G.ents.find(e=>e.t===t);const res={t,room:r.id};
+  if(t==='beetle'){run(.1);const n=e.node;/* string thread across its road */const a=nearNode(G.env,e.x+e.dir*60,e.y,40,q=>q.loop===n.loop),b=G.env.nodes?null:null;let up=null,d=ray(G.env,a.x+a.nx*12,a.y+a.ny*12,a.nx,a.ny,T*14);up=nearNode(G.env,a.x+a.nx*(12+d),a.y+a.ny*(12+d),30);if(up)addStrand(G.env,a,up);res.flip=run(12,()=>e.st==='flip'?1:0)}
+  else{ // fence of threads around it
+   const mk=(ang)=>{const d1=ray(G.env,e.x,e.y+0,cos(ang),sin(ang),T*20),d2=ray(G.env,e.x,e.y,-cos(ang),-sin(ang),T*20);const n1=nearNode(G.env,e.x+cos(ang)*d1,e.y+sin(ang)*d1,30),n2=nearNode(G.env,e.x-cos(ang)*d2,e.y-sin(ang)*d2,30);if(n1&&n2)addStrand(G.env,n1,n2)};mk(.4);mk(1.9);const nS=G.env.strands.length;res.threads=nS;
+   if(t==='moth')res.ate=run(20,()=>G.env.strands.length<nS?1:0);else{res.tangled=run(20,i=>{G.P.rx=e.x+80;return e.tang>0?1:0})}}
+  for(let q=0;q<2&&!e.dead&&(t==='beetle'||t==='cricket');q++){run(1.5);const P=G.P;P.st='air';P.f={x:e.x+(e.nx||0)*26,y:e.y+(e.ny||0)*26-10,vx:-(e.nx||0)*150,vy:-(e.ny||0)*150,t:.3};P.inv=0;run(.5,()=>e.dead);res['pounce'+q]=e.dead?'eaten':String(e.st)}if(!e.dead&&(e.tang||e.st==='flip')){const P=G.P;P.st='air';P.f={x:e.x,y:e.y-40,vx:0,vy:100,t:.3};P.anchor=null;run(1.2,()=>e.dead);res.eaten=!!e.dead;res.legs=G.st.legs}
+  out.push(JSON.stringify(res))}return out.join('\\n')})()`)))});
