@@ -223,7 +223,7 @@ function onUp(I){const P=G.P;if(G.mode!=='play'||P.st==='gone')return;const mv=h
   if(g&&hypot(g.x-P.x,g.y-P.y)<60){P.goal=null;interact(g);return}
   walkTo(wx,wy)}
 function dance(){const P=G.P;P.path=[];P.dance=1.6;A.sfx('dance');buzz(10);for(let i=0;i<10;i++)G.parts.push({x:P.x+rnd(-14,14),y:P.y-10,vx:rnd(-50,50),vy:-rnd(30,120),l:1,m:1,c:pick(['#ffb4d6','#ffe08a','#a8f0dc','#c9b6ff']),s:rnd(1.5,3)});
-  for(const e of G.ents)if(e.t==='dancefloor'&&!G.st.flags.dance&&dist(e,P)<420){G.st.flags.dance=1;A.chord();G.after={t:1.2,f:()=>{A.sfx('gate');rebuild();save()}}}}
+  for(const e of G.ents)if(e.t==='dancefloor'&&!G.st.flags[e.f||'dance']&&dist(e,P)<260){G.st.flags[e.f||'dance']=1;A.chord();G.after={t:1.2,f:()=>{A.sfx('gate');rebuild();save()}}}}
 function interact(e){const P=G.P,st=G.st;if(e.t==='aunt')talk(e);
   else if(e.t==='lever'){e.on=!e.on;A.sfx('lever');G.env.gd*=-1;G.cam.shake=8;buzz(30);G.cam.rotT=G.env.gd<0?PI:0;fall()}
   else if(e.t==='latch'&&!e.on){e.on=1;st.flags[e.f]=1;A.sfx('gate');{const here=G.room.doors.find(d=>d.gate===e.f);UI.toast(here?'a door right here':'a door elsewhere','now opens from both sides.');ring(e.x,e.y,'#ffd27a',60);if(here){const[X,Y]=doorPos(G.room,here);G.need2=1;ring(X,Y,'#ffd27a',110)}}save()}

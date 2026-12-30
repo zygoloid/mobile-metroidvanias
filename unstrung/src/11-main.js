@@ -1,6 +1,6 @@
 // ---------- boot, input, loop ----------
 C=$('c');X=C.getContext('2d',{alpha:false});
-function load(d){try{const s=localStorage.getItem(SAVE)||(d&&d.s);if(s){const o=JSON.parse(s);if(o.v===1){G.st=Object.assign(newSave(),o);return true}}}catch(e){}return false}
+function load(d){try{const s=localStorage.getItem(SAVE)||(d&&d.s);if(s){const o=JSON.parse(s);if(o.v===1){G.st=Object.assign(newSave(),o);if(G.st.seen.w6)G.st.flags.sc_w6=1; /* been in by the old way: keep it */return true}}}catch(e){}return false}
 function pos(e){return[(e.clientX-G.ox)/SC,e.clientY/SC]}
 const PT=new Map();let pinch0=0;
 C.addEventListener('pointerdown',e=>{e.preventDefault();auInit();const[x,y]=pos(e);PT.set(e.pointerId,[x,y]);try{C.setPointerCapture(e.pointerId)}catch(_){}

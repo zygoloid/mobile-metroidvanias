@@ -30,6 +30,9 @@
 - **Notes and names.** Instructions wait for the ability they describe; room titles avoid writing on the wall (`titles.js`).
 - **Endgame.** The Silk Rooms had no way home, and the last sisters were hard to track down. Both fixed, and finding all 63 now has a proper ending.
 - **Aiming.** Leaps can be cancelled at a visible ring, and aim help no longer bends small drags (`lock.js`, `t25.js`).
+- **The Glass Choir puzzle had no point.** The boss room could be entered from above, skipping it. The top is now a way out only, latched from inside, so the puzzle is the way in and the latch is a shortcut to Goblet Shelf.
+- **A sister sat under needles** in Goblet Shelf with too little room to reach her unhurt. `tools/pricks.js` now measures the clearance on the way to every sister.
+- **There was one dance gate, and it could be walked round.** It is sealed, and there are four more, one in each other region (`tools/dancegates.js` checks that shut means shut).
 
 ## Final numbers (first release, before the player's reports)
 - Solver: 55/55 rooms, 59/59 in-room sisters. Hang hunt: 55/55 rooms clean.

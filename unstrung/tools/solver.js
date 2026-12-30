@@ -62,7 +62,7 @@ if(require.main===module){
         if(e.t==='latch'&&!flags[e.f]){flags[e.f]=1;changed=true}
         if(e.t==='boss'&&!flags['v_'+e.v]){flags['v_'+e.v]=1;voices++;log(`   voice ${e.v} in ${id}`)}
         if(e.t==='portal'&&voices>=5&&!flags.portal){flags.portal=1}
-        if(e.t==='dancefloor'&&!flags.dance){flags.dance=1;changed=true}
+        if(e.t==='dancefloor'&&!flags[e.f||'dance']){flags[e.f||'dance']=1;changed=true}
       }
       if(id==='h1'&&voices>=5&&[...q.got].some(e=>q.b.ents[e].t==='portal')&&!vis.has('s1')){const Q=get('s1');Q.entry.add(ROOMS.s1.doors[0]);work.add('s1')}
       const env=q.env;

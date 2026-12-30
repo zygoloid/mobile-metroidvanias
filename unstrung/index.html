@@ -265,6 +265,8 @@ room('h1','The Soundbox','hub',5,4,2,1,r=>{r.open();
   // the great harp frame
   r.e('harpframe',18,18).e('cradle',4,29).e('aunt',4,16.27,{who:'pholcus',hang:1}).e('portal',18,30.6,{to:'s1',need:5});
   r.e('gnat',12,20).e('gnat',26,14);sib(r,25,21.4)});
+// a side ledge shut off by a door that only opens for a dance: roof, and a gate from roof to ledge (right=1: against the right wall)
+function alcove(r,x,top,ledge,f,right){right?r.s(x-.6,top,40-x,1):r.s(-1,top,x+2,1);r.gate(x,top+.7,.8,ledge-top-.5,f)}
 // ================= PIANO =================
 room('p1','The Keybed','piano',4,4,1,1,r=>{r.open();
   r.s(0,33,18,4);r.s(-1,31.2,2.7,6);r.s(16.3,31.2,3,6);for(let i=0;i<5;i++)r.key(1.8+i*2.9,31.2,2.8,2.4,i);
@@ -299,8 +301,8 @@ room('p6','Long Strings','piano',0,4,2,1,r=>{r.open();
   nd(r,1,33.4,25,2);r.s(31,31,6,1.2);r.s(24,30,1.2,7);r.s(30.8,30,1.2,7);
   slR(r,3,16);slL(r,16,20);r.s(23,20,3,1.2);r.sc(16,14,1.3);r.s(10,22,2.6,1.2);r.sp(20,8,27,5,.6);r.sc(6,13,1.3);
   r.s(10.6,1,1.2,7);r.s(0,12,4,1.2);
-  r.s(31,16.5,6,1.3);
-  r.e('latch',33.6,24.6,{f:'sc_p6'}).e('wasp',18,18).e('gnat',28,12).e('gnat',9,17).e('beetle',33,16.3);sib(r,33.6,14.8);r.s(31.5,25.5,5,1.2)});
+  r.s(28.4,16.5,9,1.3);alcove(r,31,11.2,16.5,'d_p6',1);r.e('dancefloor',29.8,15.55,{f:'d_p6'}).e('etch',26.4,9.6,{txt:'this door is bored'});
+  r.e('latch',33.6,24.6,{f:'sc_p6'}).e('wasp',18,18).e('gnat',28,12).e('gnat',9,17).e('beetle',24.4,19.8);sib(r,33.6,14.8);r.s(31.5,25.5,5,1.2)});
 room('p7','The Soundboard','piano',0,3,2,1,r=>{r.open(2);
   r.s(0,31,40,6);r.c(5.8,28,4.4,9,.3);r.s(12,22,4,1.3);r.s(21,17,4.4,1.3);r.s(9,12,4,1.3);r.s(27,25,3.4,1.2);
   r.e('boss',26,30,{k:'knock',v:'piano'}).e('etch',18,8,{txt:'he only stumbles\non what you tied down'})});
@@ -366,7 +368,7 @@ room('o10','Whistle','organ',11,3,1,1,r=>{r.open();slR(r,1,34);r.s(0,29,6,1.3);r
   sib(r,3,9);r.s(1,10.6,4,1.4);r.e('wasp',11,20)});
 room('o11','Tremulant','organ',11,4,1,1,r=>{r.open();slR(r,1,34);slL(r,18,16);nd(r,1,33.4,16,2);
   r.s(0,18.6,5,1.3);r.blow(1.6,20,14.6,6,150,-90);r.blow(1.6,5,14.6,6,-200);r.up(12,4,5,20,240);
-  r.s(4.4,11.6,9,1.1,SLICK);sib(r,3,8.6);r.s(1,10.4,3.4,1.2);r.s(6,28,4,1.2);sib(r,8,26.6);r.up(5,20,3,8,200)});
+  r.s(4.4,11.6,9,1.1,SLICK);sib(r,3,8.6);r.s(1,10.4,7,1.2);alcove(r,4,5,10.4,'d_o11');r.e('dancefloor',6.4,9.45,{f:'d_o11'}).e('etch',10,7.6,{txt:'well?\ndo something'});r.s(6,28,4,1.2);sib(r,8,26.6);r.up(5,20,3,8,200)});
 // ================= CISTERN =================
 room('w1','The Drip','cistern',6,6,1,1,r=>{r.open();
   r.s(0,15,6,1.3);r.s(12,20,6,1.3);r.s(0,26.6,6,1.3);r.s(14,27,4,1.3);r.wet(0,29,18,8);
@@ -374,7 +376,7 @@ room('w1','The Drip','cistern',6,6,1,1,r=>{r.open();
   r.e('cradle',15.4,18.9).e('etch',9,24.4,{txt:'the skin of the water\nwill hold you up.\nit will not let you in.',until:'bell'}).e('gnat',8,18).e('beetle',3,26.4);sib(r,14.8,31.6)});
 room('w2','Goblet Shelf','cistern',6,7,2,1,r=>{r.open();r.wet(0,10.5,36,28);
   r.s(0,17,7,1.2);r.s(13,1,1.4,20);r.s(14.4,20,8,1.2);r.s(27,8,1.4,14);r.s(20,28,16,1.2);r.c(25.6,27,4.8,3,.3);r.s(6,24,9,1.2);
-  r.sc(10,31,2);r.s(31,13.4,6,1.2);nd(r,13.2,32.8,4,1.4);nd(r,1.5,30,3,3);
+  r.sc(10,31,2);r.s(31,13.4,6,1.2);nd(r,13.2,32.8,4,1.4);nd(r,1.5,27.2,3,1.2);
   r.e('nymph',18,25).e('nymph',32,24).e('gnat',30,6);sib(r,18,18.6);sib(r,3,33)});
 room('w3','Bell and Bubble','cistern',5,6,1,1,r=>{r.open();
   r.s(12,26.6,6,1.3);r.s(0,24,7.6,1.3);r.s(0,14,5,1.3);r.wet(0,29,18,8);r.sc(9,20,1.3);r.s(0,34,7.8,3);r.s(12.2,34,6,3);
@@ -389,7 +391,7 @@ room('w5','Glass Choir','cistern',4,8,2,1,r=>{r.open();r.wet(0,27,36,12);
   r.e('cradle',18,22.8).e('nymph',12,31).e('nymph',26,31).e('gnat',18,6);sib(r,2.6,18.6)});
 room('w6','The Deep End','cistern',6,8,2,1,r=>{r.open(2);r.wet(0,0,36,38);r.dark=.45;
   r.sc(10,14,2);r.sc(26,14,2);r.sc(18,24,2.4);r.sc(9,28,1.6);r.sc(27,28,1.6);
-  r.e('boss',18,10,{k:'nymphq',v:'glass'}).e('etch',18,17.6,{txt:'pillars are harder\nthan she is'})});
+  r.e('boss',18,10,{k:'nymphq',v:'glass'}).e('etch',18,17.6,{txt:'pillars are harder\nthan she is'}).e('latch',28,6.4,{f:'sc_w6'})});
 room('w7','The Wall-Walker','cistern',2,7,2,1,r=>{r.open();r.wet(18,18,20,20);r.s(16.6,16.6,1.6,20);
   r.s(0,31,17,6);r.s(24,1,1.4,9,SLICK);r.s(30.6,1,1.4,9,SLICK);slL(r,1,26);r.s(8,1,1.4,18,SLICK);r.s(12.6,10,4,1.2,SLICK);r.s(24,22,12,1.3);r.c(25.6,30,5,8,.3);
   r.e('aunt',5,29.7,{who:'hunt',give:'grip'}).e('cradle',12,30).e('nymph',30,28).e('latch',26.4,6.5,{f:'sc_w7'}).e('gnat',22,12).e('etch',12.6,23,{txt:'polish is only\na kind of fear'});sib(r,6.2,4);r.s(4.6,5.2,3.8,1.2,SLICK)});
@@ -400,7 +402,8 @@ room('w9','Settling Tank','cistern',3,8,1,1,r=>{r.open();r.wet(0,12,18,26);r.dar
   r.s(6,1,1,9);r.s(12,1,1,9);r.s(0,19,12,1.2);r.s(6,28.4,12,1.2);nd(r,1.4,20,8,1);
   r.e('nymph',12,16).e('nymph',5,30);sib(r,4,33);sib(r,14.6,32.6)});
 room('w10','Weir','cistern',8,6,1,1,r=>{r.open();r.s(0,14,10,1.3);r.s(8,24,10,1.3);r.wet(0,28,18,10);r.s(0,32,7,6);r.s(12,32,8,6);
-  r.e('beetle',5,13.8).e('beetle',13,23.8).e('wasp',9,18).e('gnat',14,10);sib(r,3,12.6)});
+  alcove(r,4.9,8.8,14,'d_w10');r.e('dancefloor',7.6,13.05,{f:'d_w10'}).e('etch',9,17.4,{txt:'it has seen drips.\nit wants a show'});
+  r.e('beetle',9,13.8).e('beetle',13,23.8).e('wasp',9,18).e('gnat',14,10);sib(r,3,12.6)});
 // ================= CLOCK =================
 room('k1','The Weights','clock',5,3,1,1,r=>{r.open();slL(r,12,25);slR(r,19,18);r.s(3.6,31,3.2,6,SLICK);r.s(11.2,31,8,6,SLICK);
   r.lift(4,8,3,5,0,13,7,0,{mat:SLICK});r.lift(11,8,3,5,0,13,7,.5,{mat:SLICK});r.s(12.6,18.5,6,1.3);r.s(0,10,5,1.3);
@@ -433,7 +436,7 @@ room('k8','Sand','clock',7,3,1,1,r=>{r.open();nd(r,1,33.4,16,2);
   r.s(0,24.4,4.6,1.3);r.s(14,16.6,5,1.3);r.gear(10,20,2.6,-1.2);r.s(6,1,1.2,7);r.s(12,1,1.2,7);r.gear(9,11.4,2,1.4);r.s(12,29,6,1.2);
   r.e('cricket',16,28.6).e('gnat',5,14).e('wasp',9,27);sib(r,15.6,27.6)});
 room('k9','Dead Beat','clock',3,2,1,1,r=>{r.open();nd(r,1,33.4,16,2);slL(r,1,34);slR(r,1,20);
-  r.s(13,26.4,5,1.3);r.pend(9,2,17,1.8,.42,3.4);r.s(6,1,1.2,4,SLICK);r.s(12,1,1.2,4,SLICK);r.s(0,24,4,1.3);r.s(0,12,4,1.2);
+  r.s(13,26.4,5,1.3);r.pend(9,2,17,1.8,.42,3.4);r.s(6,1,1.2,4,SLICK);r.s(12,1,1.2,4,SLICK);r.s(0,24,4,1.3);r.s(0,12,7.6,1.2);alcove(r,3.8,6.8,12,'d_k9');r.e('dancefloor',6,11.05,{f:'d_k9'}).e('etch',12.4,14.6,{txt:'impress me'});
   r.e('cricket',2.6,23.4).e('gnat',9,28);sib(r,2.8,10.6);sib(r,3,31.8);r.s(1,32.6,4,2)});
 // ================= BELFRY =================
 room('b1','Ladder of Bells','belfry',7,1,1,1,r=>{r.open();slL(r,20,16);slR(r,24,12);
@@ -460,7 +463,7 @@ room('b6','The Bourdon','belfry',5,0,3,1,r=>{r.open(2);r.dark=.4;
   r.pend(26.5,3,18.5,3.4,.12,5,0,{bell:2,mat:SLICK});r.pend(16,3,20.5,2,.09,4,.2,{bell:2,mat:SLICK});r.pend(37,3,20.5,2,.09,4,.6,{bell:2,mat:SLICK});
   r.e('boss',27,8,{k:'pip',v:'bells'}).e('etch',27,28.6,{txt:'he goes where the string sang.\nput a bell in his way'})});
 room('b7','Pigeon Loft','belfry',11,1,1,1,r=>{r.open();nd(r,1,33.4,16,2);slL(r,24,10);slR(r,1,32);
-  r.s(0,20.4,5,1.3);r.s(1,1,16,1.4,SLICK);r.blow(1.6,22,15,8,60,-190);r.s(12,17,4,1.2);r.s(2,9,4,1.2);r.gate(1,5.6,6,.8,'dance');
+  r.s(0,20.4,5,1.3);r.s(1,1,16,1.4,SLICK);r.blow(1.6,22,15,8,60,-190);r.s(12,17,4,1.2);r.s(2,9,4,1.2);r.gate(1,5.6,6,.8,'dance');r.s(6.3,-1,.9,7.4);
   r.e('etch',9,13.4,{txt:'dance, and the door\nwill want to watch'});sib(r,4,3.6);sib(r,14,15.6);r.e('dancefloor',4,8)});
 room('b8','The Observatory','belfry',3,0,2,1,r=>{r.open();r.dark=.35;r.s(0,31,36,6);r.sc(18,31,6);r.sp(18,20,27,9,1.4,SLICK);r.sp(18,20,14,25,1,SLICK);
   r.s(30,22.4,6,1.3);r.s(1,16,5,1.3);r.s(8,9,4,1.2);
@@ -490,7 +493,7 @@ const EXTRA={
  p2:r=>{r.sp(12,13.4,20,16.6,.5);r.s(29.5,6,1.2,7);r.s(4,11,4,1.1);r.sc(27,14.4,.9)},
  p3:r=>{r.sp(3,5.4,9,9.4,.55);r.s(19,4,1.2,6);r.s(27,4.6,6,1.1);r.sc(19.6,21,1);r.s(5.6,26,1.2,5.2);r.sp(25,30,30,27.6,.5)},
  p4:r=>{r.s(7,26.4,3.4,1.1);r.sp(2,43.4,7,47,.5);r.s(12,53,1.2,6.4);r.s(4.6,60,1.2,4.8);r.sc(13,37.6,.9)},
- p6:r=>{r.s(13.4,4.6,1.2,6);r.sp(26,12.4,29.6,15,.45);r.sc(20,25.6,1)},
+ p6:r=>{r.s(13.4,4.6,1.2,6);r.sp(23.4,11.4,26.8,14,.45);r.sc(20,25.6,1)},
  p8:r=>{r.s(12,5,1.2,8);r.sp(3,18.6,7,17,.5);r.sc(13.4,20,1.1)},
  p11:r=>{r.s(3,20,3.4,1.1);r.s(12,9,3.6,1.1);r.s(12.6,28.4,1.2,5);r.s(29.6,8,3.4,1.1);r.s(30,27,3.4,1.1);r.sc(23,23,.9)},
  o1:r=>{r.s(4,10,1.6,1.6,SLICK,.8);r.sp(3,19.6,7,21,.5);r.s(9.6,5,1.4,9,SLICK,.7);r.s(14,16.6,4,1.1)},
@@ -524,7 +527,7 @@ const DOORS=[
 ['c1','c2',11],['c2','h1',6],['h1','p1',24],['h1','o1',10],['h1','k1',8],['c1','w1',7,{felt:1}],['c1','o9',22,{felt:1}],
 ['p1','p2',14],['p2','p3',26],['p2','p4',6],['p3','p4',26],['p4','p5',16],['p5','p6',26],['p6','p7',6],['p7','p8',18],['p8','p2',6,{gate:'sc_p2'}],['p8','p9',22,{felt:1}],['p4','p10',60],['p4','p11',62,{felt:1}],['p11','w3',22,{felt:1}],['p2','p6',20,{gate:'sc_p6'}],
 ['o1','o2',24],['o2','o3',8],['o2','o4',12],['o2','o5',26],['o5','o6',18],['o4','o6',8],['o4','o7',8],['o4','o11',50],['o4','o10',24],['o3','o8',20],['o8','o4',20],['o1','o9',8,{felt:1}],['o9','o5',20,{gate:'sc_o5'}],['o3','k8',12,{felt:1}],['o5','w10',8,{felt:1}],
-['w1','w3',22],['w1','w2',8],['w3','w4',8],['w2','w4',12],['w2','w6',26],['w2','w8',10],['w4','w7',20],['w4','w5',8],['w5','w6',18,{gate:'h_w5'}],['w5','w9',24],['w7','w9',26],['w7','p11',26,{gate:'sc_w7'}],['w8','w10',8],
+['w1','w3',22],['w1','w2',8],['w3','w4',8],['w2','w4',12],['w2','w6',26,{gate:'sc_w6'}],['w2','w8',10],['w4','w7',20],['w4','w5',8],['w5','w6',18,{gate:'h_w5'}],['w5','w9',24],['w7','w9',26],['w7','p11',26,{gate:'sc_w7'}],['w8','w10',8],
 ['k1','k2',14],['k1','k3',8],['k2','k3',8],['k2','k8',20],['k3','k5',16],['k3','k4',20],['k3','k7',8],['k5','k9',22],['k5','k6',8],['k6','k9',8],['k6','k7',18],['k4','k8',8],['k4','b1',8],['k7','b1',14],
 ['b1','b2',18],['b1','b6',8],['b2','b4',8],['b2','b3',20],['b3','b5',8],['b3','b7',16],['b3','o7',8,{gate:'sc_o7'}],['b4','b5',20],['b4','b6',16],['b6','b8',18],
 ['s1','s2',20],['s2','s3',12]];
@@ -554,7 +557,7 @@ const AUNT={
    if(!g.st.ab.burrow)return['There’s a pipe leaking under the Piano. You were too heavy for it before. Cousin Tizzie’s on the far side of the wall. She likes to be found.'];
    if(!g.st.ab.bell)return['The felt you were born on? It’s a lid. There’s water under it. Argie keeps house down there.'];
    if(!g.st.ab.grip)return['Hunt is past the Drowned Stair, in the old cellar. She can walk up a mirror. She’ll tell you so.'];
-   if(!g.st.flags.v_glass)return['The Glass Voice is in the Deep End. Something large has been swimming round it.'];
+   if(!g.st.flags.v_glass)return['The Glass Voice is in the Deep End. Something large has been swimming round it.','String up the Glass Choir and it’ll let you in. There’s a quicker way out, but it’s latched from the inside.'];
    if(!g.st.ab.double)return['Straight up from here is the Clock. Polished all the way. You’ve feet for it now. Portia’s in there, thinking.'];
    if(!g.st.flags.v_clock)return['The cuckoo has the Clock’s Voice. He’s very punctual. Leave something across his door.'];
    if(!g.st.flags.v_bells)return['Up past the Hourglass is the Belfry. Pip hunts by ear. Think about where you make your noise.'];
@@ -566,7 +569,7 @@ const AUNT={
  argie:{n:'Aunt Argie',sub:'diving-bell spider. keeps the sky in a drop.',col:'#a9c8ff',lines:['Come in, come in, mind the damp.','I’m the only one of us who lives under water, and do you know the trick? I bring the air. That’s all. Wherever you’re going, bring your own sky.','Hold your Thumb where you’d like to swim. Flick, and you’ll dart. Dart up, and you’ll leap clean out.'],after:['A bubble’s only a room that forgives you.','The Deep End’s below the goblets. I don’t go there. The pillars are cracked and I didn’t crack them.']},
  hunt:{n:'Aunt Hunt',sub:'huntsman. the size of a saucer.',col:'#c9b6ff',lines:['I walked up a mirror once. I was in it the whole way.','You think brass is smooth. Nothing’s smooth. There’s only things you haven’t held on to hard enough.','Take my gloves. I’ve another three pairs.'],after:['Brass, glass, enamel. All of it’s a ladder now.','The Clock is polished from the Soundbox up. That’ll be why nobody’s wound it.']},
  portia:{n:'Aunt Portia',sub:'jumping spider. thinks before, during and after.',col:'#ffe08a',lines:['I saw you coming four minutes ago. I have been deciding whether to say hello.','Hello.','Everybody leaps. The trouble is they stop thinking once they’ve left. The air is an excellent place to change your mind.','In mid-leap, drag again. The world will wait for you. It waits for anyone who’s actually looking.'],after:['One second thought per leap. Landing resets it. So does landing on somebody.','You could have a third thought, if enough sisters were helping you think.']},
- maratus:{n:'Great-Aunt Maratus',sub:'peacock spider. here for the view.',col:'#ff9fd0',lines:['Darling. DARLING. Look at the sky. It’s enormous and there’s no rent.','You’re carrying the whole family, aren’t you, I can tell by the posture. Put it down a minute. Dance.','Touch yourself with your Thumb. On the head, it’s perfectly decent. There. Now nobody can say you didn’t.'],after:['Some doors want a key. Some doors want a show.','There’s a pigeon loft next door with no pigeons and a very bored door.']}
+ maratus:{n:'Great-Aunt Maratus',sub:'peacock spider. here for the view.',col:'#ff9fd0',lines:['Darling. DARLING. Look at the sky. It’s enormous and there’s no rent.','You’re carrying the whole family, aren’t you, I can tell by the posture. Put it down a minute. Dance.','Touch yourself with your Thumb. On the head, it’s perfectly decent. There. Now nobody can say you didn’t.','You’ll have gone past doors with little coloured lights in front. They’re not locked, darling. They’re an AUDIENCE.'],after:['Some doors want a key. Some doors want a show.','There’s a pigeon loft next door with no pigeons and a very bored door. And I passed four more on the way up, one to every part of the House. Look for the little coloured lights.']}
 };
 const ABIL={swing:['The Fishing Line','in the air, touch and hold on wood to swing. release to fly.'],balloon:['Gossamer','rising air will carry you. hold to lean, flick to leave.'],burrow:['The Shy Door','red felt parts for you.'],bell:['The Bubble','you can enter water. hold to swim, flick to dart.'],grip:['Hunt’s Gloves','polished brass is only a wall now.'],double:['Second Thought','drag again in mid-leap to leap once more.']};
 const VOICE={piano:['The Piano Voice','felt and ivory. a little out of practice.'],organ:['The Organ Voice','one long breath, kept for a hundred years.'],glass:['The Glass Voice','what a wet finger knows.'],clock:['The Clock Voice','tick is a word. tock is the reply.'],bells:['The Bell Voice','it carries. it always did.']};
@@ -816,7 +819,7 @@ function onUp(I){const P=G.P;if(G.mode!=='play'||P.st==='gone')return;const mv=h
   if(g&&hypot(g.x-P.x,g.y-P.y)<60){P.goal=null;interact(g);return}
   walkTo(wx,wy)}
 function dance(){const P=G.P;P.path=[];P.dance=1.6;A.sfx('dance');buzz(10);for(let i=0;i<10;i++)G.parts.push({x:P.x+rnd(-14,14),y:P.y-10,vx:rnd(-50,50),vy:-rnd(30,120),l:1,m:1,c:pick(['#ffb4d6','#ffe08a','#a8f0dc','#c9b6ff']),s:rnd(1.5,3)});
-  for(const e of G.ents)if(e.t==='dancefloor'&&!G.st.flags.dance&&dist(e,P)<420){G.st.flags.dance=1;A.chord();G.after={t:1.2,f:()=>{A.sfx('gate');rebuild();save()}}}}
+  for(const e of G.ents)if(e.t==='dancefloor'&&!G.st.flags[e.f||'dance']&&dist(e,P)<260){G.st.flags[e.f||'dance']=1;A.chord();G.after={t:1.2,f:()=>{A.sfx('gate');rebuild();save()}}}}
 function interact(e){const P=G.P,st=G.st;if(e.t==='aunt')talk(e);
   else if(e.t==='lever'){e.on=!e.on;A.sfx('lever');G.env.gd*=-1;G.cam.shake=8;buzz(30);G.cam.rotT=G.env.gd<0?PI:0;fall()}
   else if(e.t==='latch'&&!e.on){e.on=1;st.flags[e.f]=1;A.sfx('gate');{const here=G.room.doors.find(d=>d.gate===e.f);UI.toast(here?'a door right here':'a door elsewhere','now opens from both sides.');ring(e.x,e.y,'#ffd27a',60);if(here){const[X,Y]=doorPos(G.room,here);G.need2=1;ring(X,Y,'#ffd27a',110)}}save()}
@@ -1114,7 +1117,7 @@ function drawEnt(x,e,p){if(!vis(e.x,e.y,150)&&!e.boss)return;const g=G.env.gd,pa
   case'lever':{const s=e.up?-1:1;x.save();x.translate(e.x,e.y);x.scale(1,s);x.fillStyle=p.solid2;x.strokeStyle=p.rim;x.lineWidth=2;x.beginPath();x.roundRect(-16,14,32,12,4);x.fill();x.stroke();const a=G.env.gd>0?-.6:.6;x.lineWidth=5;x.beginPath();x.moveTo(0,14);x.lineTo(sin(a)*30,14-cos(a)*30);x.stroke();x.fillStyle='#ffd884';x.beginPath();x.arc(sin(a)*30,14-cos(a)*30,7,0,TAU);x.fill();x.restore();x.globalAlpha=.35+.2*sin(G.rt*3);x.drawImage(glowS('#ffd884'),e.x-46,e.y-46,92,92);x.globalAlpha=1;break}
   case'latch':{x.save();x.translate(e.x,e.y);x.strokeStyle='#ffd98a';x.lineWidth=3;x.globalAlpha=e.on?.4:1;if(!e.on){x.globalAlpha=.5;x.drawImage(glowS('#ffcf7a'),-40,-40,80,80);x.globalAlpha=1}x.beginPath();x.arc(0,e.on?6:0,9,0,TAU);x.moveTo(0,-9+(e.on?6:0));x.lineTo(0,-30);x.stroke();x.restore();break}
   case'ck':{x.globalAlpha=G.rise&&G.rise.ck?.8:.35;x.drawImage(glowS('#fff'),e.x-60,e.y-60,120,120);x.globalAlpha=1;break}
-  case'dancefloor':{x.globalAlpha=G.st.flags.dance?.15:.5;for(let i=0;i<5;i++){x.fillStyle=['#ff5d8f','#ffb03a','#5de0c0','#6aa8ff','#c9b6ff'][(i+floor(G.rt*2))%5];x.fillRect(e.x-40+i*16,e.y+20,14,3)}x.globalAlpha=1;break}
+  case'dancefloor':{x.globalAlpha=G.st.flags[e.f||'dance']?.15:.6;for(let i=0;i<5;i++){x.fillStyle=['#ff5d8f','#ffb03a','#5de0c0','#6aa8ff','#c9b6ff'][(i+floor(G.rt*2))%5];x.fillRect(e.x-40+i*16,e.y+18,14,5);if(!G.st.flags[e.f||'dance']){x.save();x.globalAlpha=.13+.07*sin(G.rt*3+i);x.beginPath();x.moveTo(e.x-40+i*16,e.y+18);x.lineTo(e.x-26+i*16,e.y+18);x.lineTo(e.x-20+i*17,e.y-34);x.lineTo(e.x-48+i*17,e.y-34);x.fill();x.restore()}}x.globalAlpha=1;break}
   case'voice':{x.globalAlpha=.9;const s=130+sin(G.rt*5)*14;x.drawImage(glowS('#ffd27a'),e.x-s/2,e.y-s/2,s,s);x.globalAlpha=1;x.strokeStyle='#fff3cc';x.lineWidth=2;x.beginPath();for(let i=0;i<3;i++)x.ellipse(e.x,e.y,13,5,G.rt*1.5+i*1.05,0,TAU);x.stroke();break}
   case'gnat':x.save();x.translate(e.x,e.y);if(e.tang)x.rotate(sin(G.rt*24)*.3);wings(x,7,60);x.fillStyle='#ffe79a';x.beginPath();x.ellipse(0,0,4.2,3,0,0,TAU);x.fill();x.fillStyle='#4a2a1a';x.beginPath();x.arc(3,-.6,1.3,0,TAU);x.fill();x.globalAlpha=.5;x.drawImage(glowS('#ffe79a'),-18,-18,36,36);x.globalAlpha=1;x.restore();break;
   case'moth':{x.save();x.translate(e.x,e.y);const f=e.ch?.25:abs(sin(e.tm*16));x.fillStyle=pale?'#8d7684':'#cfc3cf';for(const s of[-1,1]){x.beginPath();x.moveTo(0,-3);x.quadraticCurveTo(s*(16*f+5),-15,s*(18*f+4),0);x.quadraticCurveTo(s*(12*f+4),10,0,5);x.fill()}x.fillStyle='#6e5c70';x.beginPath();x.ellipse(0,0,3,8,0,0,TAU);x.fill();x.strokeStyle='#6e5c70';x.lineWidth=1;x.beginPath();x.moveTo(-1,-7);x.quadraticCurveTo(-6,-12,-7,-15);x.moveTo(1,-7);x.quadraticCurveTo(6,-12,7,-15);x.stroke();if(e.ch){x.strokeStyle='#fff';x.beginPath();x.arc(0,0,14,-PI/2,-PI/2+TAU*e.ch/4);x.stroke()}x.restore();break}
@@ -1319,7 +1322,7 @@ function endConcert(){if(CO.i<CO.s.length||CO.end<3)return;$('hud').classList.ad
 // ===== 11-main.js =====
 // ---------- boot, input, loop ----------
 C=$('c');X=C.getContext('2d',{alpha:false});
-function load(d){try{const s=localStorage.getItem(SAVE)||(d&&d.s);if(s){const o=JSON.parse(s);if(o.v===1){G.st=Object.assign(newSave(),o);return true}}}catch(e){}return false}
+function load(d){try{const s=localStorage.getItem(SAVE)||(d&&d.s);if(s){const o=JSON.parse(s);if(o.v===1){G.st=Object.assign(newSave(),o);if(G.st.seen.w6)G.st.flags.sc_w6=1; /* been in by the old way: keep it */return true}}}catch(e){}return false}
 function pos(e){return[(e.clientX-G.ox)/SC,e.clientY/SC]}
 const PT=new Map();let pinch0=0;
 C.addEventListener('pointerdown',e=>{e.preventDefault();auInit();const[x,y]=pos(e);PT.set(e.pointerId,[x,y]);try{C.setPointerCapture(e.pointerId)}catch(_){}
