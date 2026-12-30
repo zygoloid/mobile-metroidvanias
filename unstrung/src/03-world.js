@@ -232,7 +232,7 @@ room('s1','The Cocoonery','silk',9,9,2,1,r=>{r.open();r.s(0,31,36,6);
   for(let i=0;i<6;i++){r.sc(5+i*5.4,10+((i*7)%4)*2.6,1.5)}
   r.s(8,22,5,1.2);r.s(22,20,5,1.2);r.s(30,24.4,7,1.3);
   r.e('portal',2.9,30.6,{to:'h1',need:0}).e('etch',4.6,27.6,{txt:'back down\nto the harp'}).e('cradle',9,30).e('etch',14,26.6,{txt:'every string in the House\nwas somebody’s bed'}).e('etch',26,14.6,{txt:'three thousand cocoons\nto the octave.\nnobody asked them.'}).e('moth',12,15).e('moth',20,12).e('moth',28,16)});
-room('s2','The Reeling Room','silk',11,6,1,4,r=>{r.open();r.rise=1;
+room('s2','The Reeling Room','silk',11,6,1,4,r=>{r.open();
   r.s(0,132.4,6,1.3);const g=rng(77);r.s(0,140,20,6);
   let y=126;const x0=[11,3,9,2,12,6];
   for(let i=0;y>14;i++){const x=x0[i%6];
@@ -242,7 +242,7 @@ room('s2','The Reeling Room','silk',11,6,1,4,r=>{r.open();r.rise=1;
     y-=5.2}
   slL(r,20,108);slR(r,20,108);r.s(5,60,8,1.2);r.s(0,14.4,6,1.3);r.s(0,90,4,1.2);r.s(14,40,5,1.2);
   nd(r,1,104,2.4,5);nd(r,14.6,72,2.4,5);nd(r,1,48,2.4,5);nd(r,14.6,28,2.4,5);
-  r.e('ck',9,59).e('gnat',9,100).e('gnat',9,75).e('gnat',9,40)});
+  r.e('ck',9,59).e('gnat',9,100).e('gnat',9,75).e('gnat',9,40)});ROOMS.s2.rise=1; // the Quiet climbs after you
 room('s3','The Hush','silk',9,6,2,1,r=>{r.open(2);r.s(0,31,40,6);r.s(30,16.4,7,1.3);r.s(1,24,5,1.2);
   r.peg(11,24,12.5,13.5,23.5,13.5,25,24,18,27,18,8.5);r.e('hush',18,17).e('portal',18,30.6,{to:'h1',need:0,flag:'sung'}).e('etch',18,28,{txt:'the quiet way home',flag:'sung'})});
 

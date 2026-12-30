@@ -33,6 +33,7 @@
 - **The Glass Choir puzzle had no point.** The boss room could be entered from above, skipping it. The top is now a way out only, latched from inside, so the puzzle is the way in and the latch is a shortcut to Goblet Shelf.
 - **A sister sat under needles** in Goblet Shelf with too little room to reach her unhurt. `tools/pricks.js` now measures the clearance on the way to every sister.
 - **There was one dance gate, and it could be walked round.** It is sealed, and there are four more, one in each other region (`tools/dancegates.js` checks that shut means shut).
+- **The final chase never ran.** Its switch was set on the wrong object, so the Reeling Room was an empty climb with an inert checkpoint in the middle. The bot finished regardless and nothing checked that it was being chased. Fixed, retuned and made visible; `tools/chase.js` measures it and `tools/t27.js` shows it.
 
 ## Final numbers (first release, before the player's reports)
 - Solver: 55/55 rooms, 59/59 in-room sisters. Hang hunt: 55/55 rooms clean.

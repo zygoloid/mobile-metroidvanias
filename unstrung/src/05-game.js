@@ -6,8 +6,8 @@ const G={st:newSave(),env:null,room:null,P:null,ents:[],parts:[],rings:[],texts:
   cap(){const n=this.st.sibs.length;return 8+(n>=6?4:0)+(n>=20?4:0)},has(id){return this.st.sibs.includes(id)}};
 let UI={say(){},toast(){},title(){},boss(){},hud(){},flash(){}},A={note(){},sfx(){},region(){},layer(){},boss(){},chord(){}};
 const SIBTOTAL=63;
-function save(){try{G.st.room=G.room?G.room.id:'c1';const P=G.P,q=P&&(P.st==='ground'?P:P.safe);if(P&&P.st!=='gone'&&q&&!G.boss&&!G.trans&&!G.room.rise&&G.room.id!=='s3'&&G.env.gd>0&&!G.ents.some(e=>e.t==='boss'&&!e.dead))G.st.pos=[G.room.id,round(q.x),round(q.y)];stashWeb();localStorage.setItem(SAVE,JSON.stringify(G.st))}catch(e){}try{self.claude?.hot?.snapshot(()=>({s:JSON.stringify(G.st)}))}catch(e){}}
-function stashWeb(){if(G.env&&G.room&&!G.room.rise)G.st.web[G.room.id]=G.env.strands.map(s=>[round(s.ax),round(s.ay),round(s.bx),round(s.by),s.gold?1:0])}
+function save(){try{G.st.room=G.room?G.room.id:'c1';const P=G.P,q=P&&(P.st==='ground'?P:P.safe);if(P&&P.st!=='gone'&&q&&!G.boss&&!G.trans&&!G.rise&&G.room.id!=='s3'&&G.env.gd>0&&!G.ents.some(e=>e.t==='boss'&&!e.dead))G.st.pos=[G.room.id,round(q.x),round(q.y)];stashWeb();localStorage.setItem(SAVE,JSON.stringify(G.st))}catch(e){}try{self.claude?.hot?.snapshot(()=>({s:JSON.stringify(G.st)}))}catch(e){}}
+function stashWeb(){if(G.env&&G.room&&!G.rise)G.st.web[G.room.id]=G.env.strands.map(s=>[round(s.ax),round(s.ay),round(s.bx),round(s.by),s.gold?1:0])}
 function snap(env,x,y){for(const p of env.pegs)if(hypot(p.x-x,p.y-y)<8)return p;const n=nearNode(env,x,y,15,n=>anchorable(n)&&cling(env,n));if(n)return n;let b=null,bd=9;for(const s of env.strands)for(const q of s.nodes){const d=hypot(q.x-x,q.y-y);if(d<bd){bd=d;b=q}}return b}
 function restoreWeb(env,web){for(const w of web||[]){const a=snap(env,w[0],w[1]),b=snap(env,w[2],w[3]);if(a&&b&&a!==b&&a.s!==b.s||(a&&b&&a!==b&&!a.s))addStrand(env,a,b,{gold:w[4],born:-99})}}
 const hubPegs=i=>[0,1,2,3].map(k=>{const yb=28.4-abs(i-2)*.6,yt=16.2-i*1.25;return[13.4+i*2.3+(k/3)*(-.6+i*.6)+(k%2?.35:-.35),lerp(yb,yt,k/3)]});
@@ -38,7 +38,7 @@ function doorstep(){const P=G.P,env=G.env,D9=9*T,dP=n=>hypot(n.x-P.x,n.y-P.y);P.
     if(dP(e.node)<D9&&!e.pen){let b=null,bd=1e9;for(const n of env.nodes){if(n.kind!==0||n.mat===NEEDLE||n.mat===WTOP||n.buried||n.door||dP(n)<D9||F(env,n.x+n.nx*14,n.y+n.ny*14)<8)continue;const d=hypot(n.x-e.node.x,n.y-e.node.y)+(n.loop===e.node.loop?0:120);if(d<bd){bd=d;b=n}}if(b){e.node=b;e.x=e.hx=b.x;e.y=e.hy=b.y}}
     let a=e.node,z=e.node;for(let i=0;i<8;i++){a=a.next||a;z=z.prev||z}e.dir=dP(a)>dP(z)?1:-1;if(e.t==='cricket')e.tm=-1}}
 function enter(id,at){const first=!G.st.seen[id];stashWeb();const prev=G.room;G.room=ROOMS[id];const env=G.env=mkEnv(G.room);env.time=G.t%600;updMovers(env);
-  spawnEnts();G.parts.length=0;G.rings.length=0;G.texts.length=0;G.dying.length=0;G.st.seen[id]=1;G.rise=G.room.rise&&!G.st.flags.sung?{y:env.H+260,on:0,ck:null}:null;G.cam.rot=0;G.sound=null;G.quiet=0;
+  spawnEnts();G.parts.length=0;G.rings.length=0;G.texts.length=0;G.dying.length=0;G.st.seen[id]=1;G.rise=G.room.rise&&!G.st.flags.sung&&!(at.door&&at.door.to==='s3')?{y:at.ck?at.y+CATCH:env.H+260,on:0,ck:at.ck?{x:at.x,y:at.y}:null}:null;A.boss(0);G.cam.rot=0;G.sound=null;G.quiet=0;
   G.enemyT=0;const P=G.P=newPlayer();
   let x,y;if(at.door){[x,y]=doorPos(G.room,at.door);let n=null,bs=1e9;
     // arrive on something you could honestly stand on: wood before brass, flat before steep
@@ -109,7 +109,7 @@ function hurt(kind,sx,sy){const P=G.P;if(kind==='hit'&&P.calm>0&&!G.boss)return;
   if(kind==='pit'){P.respawn=.38;P.st='gone'}
   else if(P.st==='ground'){const dx=P.x-sx,s=sign(dx)||1;P.anchor=null;P.st='air';P.f={x:P.x+P.nx*9,y:P.y+P.ny*9,vx:s*190+P.nx*120,vy:-200*G.env.gd+P.ny*100,t:0};P.path=[]}
   else if(P.f){P.f.rope=null;P.f.vx=sign(P.f.x-sx||1)*200;P.f.vy=-180*G.env.gd}}
-function die(){const P=G.P;P.st='gone';G.st.fell++;P.respawn=0;if(G.boss){const L=G.st.lost=G.st.lost||{};L[G.boss.kind]=(L[G.boss.kind]||0)+1}G.trans={t:0,d:.7,f:()=>{G.st.legs=8;const c=G.st.cradle;G.room=G.room;enter(c.room,{x:c.x,y:c.y});UI.hud()},slow:1};A.sfx('die')}
+function die(){const P=G.P;P.st='gone';G.st.fell++;P.respawn=0;if(G.boss){const L=G.st.lost=G.st.lost||{};L[G.boss.kind]=(L[G.boss.kind]||0)+1}G.trans={t:0,d:.7,f:()=>{G.st.legs=8;const c=G.st.cradle;G.room=G.room;if(G.rise&&G.rise.ck)enter('s2',{x:G.rise.ck.x,y:G.rise.ck.y,ck:1});else enter(c.room,{x:c.x,y:c.y});UI.hud()},slow:1};A.sfx('die')}
 function buzz(ms){try{navigator.vibrate&&!(G.st.opt&&G.st.opt.nobuzz)&&navigator.vibrate(ms)}catch(e){}}
 // ---------- particles ----------
 function dust(x,y,nx,ny,n){for(let i=0;i<n;i++)G.parts.push({x,y,vx:nx*rnd(50)-ny*rnd(-50,50),vy:ny*rnd(50)+nx*rnd(-50,50),l:rnd(.25,.5),m:.5,c:'rgba(255,240,220,.7)',s:rnd(1,2.4)})}
@@ -137,7 +137,7 @@ function tick(dt){const P=G.P,env=G.env,st=G.st;G.t+=dt;env.time+=dt;st.t+=dt;up
     if(m.k==='slam'&&m.pos.fall&&!m.sf){m.sf=1}if(m.k==='slam'&&!m.pos.fall&&m.sf){m.sf=0;if(abs(m.pos.x-P.x)<330&&abs(m.pos.y-P.y)<480){A.sfx('hammer');G.cam.shake=max(G.cam.shake,3)}}}
   if(P.calm>0){P.calm=(P.path.length||P.st==='air')?min(P.calm,.9)-dt:P.calm-dt;for(const e of G.ents)if(!e.boss){if(e.t==='wasp'||e.t==='nymph')e.cd=max(e.cd||0,.5);else if(e.t==='cricket')e.tm=min(e.tm,.6)}}
   P.inv=max(0,P.inv-dt);P.hurtT=max(0,P.hurtT-dt);P.dance=max(0,P.dance-dt);
-  if(P.st==='gone'){if(P.respawn>0){P.respawn-=dt;if(P.respawn<=0){P.respawn=0;let s=P.safe;if(G.rise&&G.rise.ck){s=G.rise.ck;G.rise.y=s.y+330}else if(G.rise){G.rise.y=env.H+260}
+  if(P.st==='gone'){if(P.respawn>0){P.respawn-=dt;if(P.respawn<=0){P.respawn=0;let s=P.safe;if(G.rise){if(G.rise.ck&&G.rise.ck.y<s.y)s=G.rise.ck;G.rise.y=s.y+CATCH}
       const n=nearNode(env,s.x,s.y,90,n=>cling(env,n)&&n.mat!==WTOP);if(env.gd<0&&!n)env.gd=1;if(n)land(n,1);else{P.st='air';P.f={x:s.x,y:s.y,vx:0,vy:0,t:0}}P.inv=1.2;P.rx=P.x;P.ry=P.y;ring(P.x,P.y,'#fff');initLegs()}}}
   else if(P.st==='ground')ground(dt);else if(P.st==='air')air(dt);
   if(P.st==='gone')return;
@@ -184,8 +184,11 @@ function air(dt){const P=G.P,env=G.env,f=P.f;const wasWet=!!f.wet;let h=airStep(
   if(h){if(h.t==='hurt'){hurt('pit');return}land(h.n)}}
 function pressKey(m){A.note([0,1,2,3,4][m.n]+3,.6,'key');ring(m.pos.x,m.pos.y-m.hh,'#fff');G.hist.push(m.n+1);if(G.hist.length>12)G.hist.shift();G.sound={x:m.pos.x,y:m.pos.y,t:G.t};
   if(G.room.id==='p1'&&!G.st.flags.lamb&&G.hist.slice(-7).join('')==='3212333'){G.st.flags.lamb=1;A.chord();UI.toast('everywhere that Mary went','something overhead unlocks.');G.after={t:.8,f:()=>{rebuild();save()}}}}
-function rise(dt){const P=G.P,r=G.rise,env=G.env;if(!r.on){if(P.y<env.H-20*T){r.on=1;UI.title('','it is getting quieter');A.boss(1)}else return}
-  const gap=r.y-P.y;r.y-=(50+clamp((gap-330)*.35,0,130))*dt;if(P.y>r.y-6&&P.st!=='gone')hurt('pit');
+const CATCH=430; // how far below you it starts again after it has touched you
+function rise(dt){const P=G.P,r=G.rise,env=G.env,low=G.vh/2+70;if(!r.on){if(r.ck||P.y<env.H-20*T){r.on=1;G.cam.shake=8;buzz(60);UI.title('The Quiet','it is coming up after you. climb.');A.boss(1)}else return}
+  // it never falls further behind than the bottom edge of the screen, so whenever you stop you see it arrive
+  r.y=min(r.y,G.cam.y+low+60);const gap=r.y-P.y;r.y-=(17+clamp((gap-150)*.17,0,60))*dt; // hurries when far off, creeps when close: frightening before it is deadly
+ if(P.y>r.y-6&&P.st!=='gone')hurt('pit');
   for(const s of env.strands)if(min(s.ay,s.by)>r.y&&!(P.n&&P.n.s===s)){fadeStrand(s);break}}
 // ---------- gestures: one thumb ----------
 function s2w(x,y){const c=G.cam;let dx=(x-G.vw/2),dy=(y-G.vh/2);const C=cos(-c.rot),S=sin(-c.rot);return[c.x+dx*C-dy*S,c.y+dx*S+dy*C]}

@@ -1,0 +1,7 @@
+// look at the chase: start, close, orb, caught; then die after the orb; then after the song; then from the top
+require('./shot')(async p=>{const E=s=>p.evaluate(s=>__E(s),s),W=t=>p.waitForTimeout(t),S=n=>p.screenshot({path:`shots/v/ch${n}.png`});await p.tap('#bnew');await W(400);await E("for(const k of ['swing','balloon','burrow','bell','grip','double'])G.st.ab[k]=1;G.st.cradle={room:'s1',x:9*T,y:30*T};enter('s2',{door:ROOMS.s2.doors.find(d=>d.to==='s1')});0");
+const put=(x,y)=>E(`(()=>{const n=nearNode(G.env,${x}*T,${y}*T,190,n=>cling(G.env,n)&&n.ny<-.5);land(n,1);G.P.safe={x:G.P.x,y:G.P.y};G.P.st='ground';G.P.rx=G.P.x;G.P.ry=G.P.y})()`);
+await W(700);await S(0);await put(13,120.5);await W(1400);await S(1);await W(3500);await S(2);
+await put(6,58);await E("G.cam.y=G.P.y;0");await W(300);await E("G.P.x;for(const e of G.ents)if(e.t==='ck'){const n=nearNode(G.env,e.x,e.y,80,n=>cling(G.env,n)&&n.ny<-.5);land(n,1)};0");await W(900);await S(3);console.log('orb',await E("!!G.rise.ck"),'legs',await E("G.st.legs"));
+await E("G.st.legs=1;G.rise.y=G.P.y+2;0");await W(2600);await S(4);console.log('after dying past the orb:',await E("G.room.id+' y '+(G.P.y/T).toFixed(1)+' legs '+G.st.legs+' gap '+(G.rise&&G.rise.y-G.P.y|0)+' on '+(G.rise&&G.rise.on)"));
+await E("enter('s2',{door:ROOMS.s2.doors.find(d=>d.to==='s3')});0");console.log('from the top: rise',await E("!!G.rise"));await E("G.st.flags.sung=1;enter('s2',{door:ROOMS.s2.doors.find(d=>d.to==='s1')});0");console.log('after the song: rise',await E("!!G.rise"))});

@@ -19,7 +19,7 @@ function entities(dt){const P=G.P,st=G.st,env=G.env,px=P.rx,py=P.ry,airb=P.st===
     case'portal':if(G.voices()>=e.need&&d<40&&P.st==='ground')interact(e);break;
     case'latch':if(d<34&&!e.on&&!gone)interact(e);break;
     case'lever':if(d<26&&P.st==='air'&&!e.cd){interact(e);e.cd=1.2}e.cd=max(0,(e.cd||0)-dt);break;
-    case'ck':if(d<80&&G.rise&&!G.rise.ck){G.rise.ck={x:e.x,y:e.y};A.sfx('cradle');ring(e.x,e.y,'#a98',60);st.legs=min(8,st.legs+3);UI.hud()}break;
+    case'ck':if(d<80&&G.rise&&!G.rise.ck){G.rise.ck={x:e.x,y:e.y};A.sfx('cradle');ring(e.x,e.y,'#a98',60);G.texts.push({x:e.x,y:e.y-34,t:'safe as far as here',l:2.4});st.legs=min(8,st.legs+3);UI.hud()}break;
     case'voice':{e.age=(e.age||0)+dt;if(e.age>1.2&&!gone){toward(e,px,py,700,dt,260);e.x+=e.vx*dt;e.y+=e.vy*dt}else e.y-=12*dt;if(d<26&&e.age>1.2){e.dead=1;st.flags['v_'+e.v]=1;A.chord();UI.flash('#ffe9b0');UI.toast(VOICE[e.v][0],VOICE[e.v][1]+' take it home to the Great Harp.',1);burst(e.x,e.y,'#ffd27a',30,200);st.legs=8;UI.hud();save()}break}
     case'gnat':{if(e.tang)break;e.vx+=(rnd(-1,1)*260+(e.hx-e.x)*1.4)*dt;e.vy+=(rnd(-1,1)*260+(e.hy-e.y)*1.4)*dt;const ox=e.x,oy=e.y;e.x+=clamp(e.vx,-70,70)*dt;e.y+=clamp(e.vy,-70,70)*dt;e.vx*=1-.6*dt;e.vy*=1-.6*dt;skim(e,oy);const c=crossThread(e,ox,oy);if(c){e.tang=1;e.on=c}else if(d<17&&!gone)eat(e);break}
     case'moth':moth(e,dt,d);break;case'wasp':wasp(e,dt,d,airb,gone);break;case'beetle':beetle(e,dt,d,airb,gone);break;case'cricket':cricket(e,dt,d,airb,gone);break;case'nymph':nymph(e,dt,d,gone);break;
