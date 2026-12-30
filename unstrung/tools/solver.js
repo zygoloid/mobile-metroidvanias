@@ -1,6 +1,6 @@
 // Offline reachability solver. Random skilled rollouts through the *real* flight physics, room by room,
 // carrying abilities forward. Proves the critical path exists and reports what each ability opens.
-const L=require('./load')(['01-util.js','02-geom.js','03-world.js'],'return {ROOMS,buildEnv,T,G0,VMAX,airStep,launch,cling,anchorable,ray,los,F,nearNode,updMovers,doorAt,doorPos,rng,nbrs}');
+const L=require('./load')(['01-util.js','02-geom.js','03-world.js'],'return {ROOMS,buildEnv,T,G0,VMAX,airStep,launch,cling,anchorable,ray,los,F,nearNode,updMovers,doorAt,doorPos,rng,nbrs,inZone}');
 const {ROOMS,buildEnv,T,VMAX,airStep,launch,cling,anchorable,ray,los,F,nearNode,updMovers,doorAt,doorPos,nbrs}=L;
 const R=L.rng(+process.env.SEED||5),TAU=Math.PI*2;
 const N0=+process.env.N||2500,STR=process.env.STRANDS!=='0';
@@ -17,6 +17,10 @@ function explore(id){const q=get(id),{env}=q,room=env.room,out=new Set(),newGot=
     for(const n of S)n._s=0;
     if(gi===0)for(const s of seeds){const n=s==='start'?nearNode(env,9*T,33.5*T,80,n=>cling(env,n)):nearNode(env,...doorPos(room,s),60,n=>cling(env,n));if(n)add(n);else air.push(doorPos(room,s))}
     else for(const e of env.b.ents)if(e.t==='lever'&&q.got.has(env.b.ents.indexOf(e))){air.push([e.x,e.y])}
+    // water is walkable in every direction, so flood it on a grid instead of hoping random strokes find the way
+    const wet=(x,y)=>env.water.some(w=>L.inZone(w,x,y))&&F(env,x,y)>=9,seen=new Set(),C=8;
+    const swim=(x,y)=>{const i0=Math.round(x/C),j0=Math.round(y/C),k0=i0+','+j0;if(seen.has(k0)||!wet(i0*C,j0*C))return;const Q=[[i0,j0]];seen.add(k0);
+      while(Q.length){const[i,j]=Q.pop();near(i*C,j*C);const n=nearNode(env,i*C,j*C,16,n=>cling(env,n));if(n&&!S.has(n))add(n);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=(i+a)+','+(j+b);if(!seen.has(k)&&wet((i+a)*C,(j+b)*C)){seen.add(k);Q.push([i+a,j+b])}}}};
     const lev=new Set();
     let it=0;const LIM=N0*(room.cw*room.ch>1?2:1);
     while(stag<LIM&&it<LIM*12){it++;stag++;let p;env.time=R(20);
@@ -35,7 +39,7 @@ function explore(id){const q=get(id),{env}=q,room=env.room,out=new Set(),newGot=
           else if(ab.swing&&R()<.6){const a=-Math.PI/2+R(-1.2,1.2),dx=Math.cos(a),dy=Math.sin(a)*gd,d=ray(env,p.x,p.y,dx,dy,T*10);if(d){const n=nearNode(env,p.x+dx*d,p.y+dy*d,30);if(anchorable(n))p.rope={x:p.x+dx*d,y:p.y+dy*d,L:d}}}
           else if(dbl&&R()<.7){const a=R(-Math.PI,0)*gd;dbl=false;p.vx=Math.cos(a)*VMAX*.9;p.vy=Math.sin(a)*VMAX*.9}}
         const h=airStep(p,env,1/90);
-        if(i%3===0){near(p.x,p.y)}
+        if(i%3===0){near(p.x,p.y);if(p.wet)swim(p.x,p.y)}
         if(h){if(h.t==='hurt')break;const n=h.n;add(n);near(n.x,n.y);
           if(STR&&p.from&&anchorable(p.from)&&anchorable(n)&&q.strs[gd].length<240&&!p.wet){const d=Math.hypot(n.x-p.fx,n.y-p.fy);if(d>50&&d<470&&los(env,p.fx,p.fy,n.x,n.y))q.strs[gd].push([p.fx,p.fy,n.x,n.y])}
           break}}
