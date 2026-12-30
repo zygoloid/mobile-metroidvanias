@@ -1,7 +1,7 @@
 // ---------- Entities: collectibles, insects, bosses, the finale ----------
 function crossThread(e,ox,oy){for(const s of G.env.strands){const c=segCross(ox,oy,e.x,e.y,s.ax,s.ay,s.bx,s.by);if(c){pluck(s,1.3);return{s,u:c.u}}}return null}
 function eat(e){const P=G.P,st=G.st;e.dead=1;st.ate++;A.sfx('eat');buzz(10);burst(e.x,e.y,'#fff',10,90);ring(e.x,e.y,'#fff',26);if(st.legs<8){st.legs++;G.texts.push({x:e.x,y:e.y,t:'+1 leg',l:1})}UI.hud()}
-function bounce(){const P=G.P;if(P.st==='air'){const g=G.env.gd;P.f.rope=null;P.f.vy=-360*g;P.f.vx*=.35;P.f.t=0;P.dl=G.st.sibs.length>=42?2:1;P.inv=max(P.inv,.25)}}
+function bounce(){const P=G.P;if(P.st==='air'){const g=G.env.gd;P.f.rope=null;P.f.vy=-360*g;P.f.vx*=.35;P.f.t=0;P.dl=P.dl0=G.st.sibs.length>=42?2:1;P.inv=max(P.inv,.25)}}
 function collectSib(e,id){const st=G.st;e.dead=1;if(G.has(id))return;st.sibs.push(id);A.sfx('sib');buzz(20);burst(e.x,e.y,'#ffe9c0',16);const n=st.sibs.length;
   G.P.joy=1.5;const pk=PERK.find(p=>p[0]===n);UI.toast(n===1?'a sister!':n+' of '+SIBTOTAL,pk?pk[2]:n===1?'she climbs on. sixty-two to go.':pick(['she climbs on.','she says you took your time.','she has brought a crumb.','she would like to go faster.','she is not getting down.','she says she wasn’t lost.','she counted to nine thousand.','she wants to sit at the front.']));UI.hud();save()}
 function toward(e,x,y,a,dt,cap){const dx=x-e.x,dy=y-e.y,l=hypot(dx,dy)||1;e.vx+=dx/l*a*dt;e.vy+=dy/l*a*dt;const s=hypot(e.vx,e.vy);if(s>cap){e.vx*=cap/s;e.vy*=cap/s}}

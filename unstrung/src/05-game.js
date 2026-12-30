@@ -57,7 +57,7 @@ function rebuild(){ // ability or gate changed the solid world under our feet
   P.anchor=null;R_bake(G.env)}
 function newPlayer(){return{st:'ground',x:0,y:0,nx:0,ny:-1,rx:0,ry:0,rnx:0,rny:-1,vx:0,vy:0,n:null,path:[],f:null,anchor:null,inv:0,dl:0,face:1,run:0,dance:0,safe:null,moveT:0,blink:0,still:0,hurtT:0}}
 // ---------- player verbs ----------
-function land(n,quiet){const P=G.P,env=G.env;P.st='ground';P.n=n;P.path=[];P.x=n.x;P.y=n.y;P.nx=n.nx;P.ny=n.ny;P.f=null;P.dl=G.st.sibs.length>=42?2:1;
+function land(n,quiet){const P=G.P,env=G.env;P.st='ground';P.n=n;P.path=[];P.x=n.x;P.y=n.y;P.nx=n.nx;P.ny=n.ny;P.f=null;P.dl=P.dl0=G.st.sibs.length>=42?2:1;
   if(quiet)return;P.squash=1;
   if(n.kind===1){pluck(n.s,1,n.u);}
   if(n.kind===2){A.sfx('peg');ring(n.x,n.y,'#ffe6b0')}
@@ -90,14 +90,16 @@ function checkGhost(s){const env=G.env,b=env.b;if(!b.ghost.length||s.a.kind!==2|
 function strandDeg(s){return clamp(round(15-s.L/30),0,15)}
 function pluck(s,amp=1,u,mute){s.amp=min(8,s.amp+5*amp);s.pt=G.rt;if(!mute)A.note(strandDeg(s),.32*amp,s.gold?'harp':'pluck');s.glow=1}
 function fall(){const P=G.P;P.st='air';P.f={x:P.x+P.nx*9,y:P.y+P.ny*9,vx:0,vy:20*G.env.gd,t:0};P.n=null;P.path=[];P.anchor=null}
+// the 42-sister third leap is a correction, not another storey: the last of two spare leaps is a short hop
+const HOP=.6,small=left=>G.P.dl0===2&&left===0?HOP:1;
 function leap(dx,dy,pw){const P=G.P,env=G.env;if(P.st==='ground'){const n=P.n;const f=launch(env,{...n,x:P.x,y:P.y},dx,dy,pw);f.skip=n.kind===2?n:null;f.skipS=n.kind===1?n.s:null;f.skipM=n.mover||null;
     P.anchor=anchorable(n)&&!n.dead?n:null;P.f=f;P.st='air';P.path=[];if(n.kind===1)pluck(n.s,.8);if(n.mover&&n.mover.bell)ringBell(n.mover);G.sound={x:P.x,y:P.y,t:G.t};dust(P.x,P.y,P.nx,P.ny,4)}
-  else{const f=P.f;f.rope=null;const v=VMAX*pw*.94;f.vx=dx*v;f.vy=dy*v;f.skipS=null;f.stuck=0;for(let i=0;i<8;i++)G.parts.push({x:f.x,y:f.y,vx:-dx*90+rnd(-40,40),vy:-dy*90+rnd(-40,40),l:.5,m:.5,c:'#fff',s:2})}
+  else{const f=P.f;f.rope=null;const v=VMAX*pw*.94*small(P.dl);f.vx=dx*v;f.vy=dy*v;f.skipS=null;f.stuck=0;for(let i=0;i<8;i++)G.parts.push({x:f.x,y:f.y,vx:-dx*90+rnd(-40,40),vy:-dy*90+rnd(-40,40),l:.5,m:.5,c:'#fff',s:2})}
   P.lvx=P.f.vx;A.sfx('leap');buzz(6);G.st.leaps++;P.still=0}
 function aimVec(I){let dx=I.x-I.sx,dy=I.y-I.sy;if(G.st.opt&&G.st.opt.pull){dx=-dx;dy=-dy}const l=hypot(dx,dy)||1;let a=[dx/l,dy/l];if(G.env.gd<0)a=[-a[0],-a[1]];
   const quick=G.rt-I.t0<.17;let p=quick?1:clamp((l-8)/78,.32,1);return{dx:a[0],dy:a[1],p,l}}
 function simulate(dx,dy,p){const P=G.P,env=G.env;let f;if(P.st==='ground'){f=launch(env,{...P.n,x:P.x,y:P.y},dx,dy,p);const n=P.n;f.skip=n.kind===2?n:null;f.skipS=n.kind===1?n.s:null;f.skipM=n.mover||null}
-  else f={...P.f,vx:dx*VMAX*p*.94,vy:dy*VMAX*p*.94,rope:null,skipS:null,swim:null};
+  else f={...P.f,vx:dx*VMAX*p*.94*small(P.dl-1),vy:dy*VMAX*p*.94*small(P.dl-1),rope:null,skipS:null,swim:null};
   const pts=[f.x,f.y];const t0=f.t;f.t=0;let h=null;for(let i=0;i<300;i++){h=airStep(f,env,1/120);if(i%4===3)pts.push(f.x,f.y);if(h)break;if(doorAt(G.room,f.x,f.y)){h={t:'door'};break}if(f.wet||f.windy){h={t:'zone'};break}}pts.push(f.x,f.y);return{pts,h,f}}
 function aimSim(I){const v=aimVec(I);let base=simulate(v.dx,v.dy,v.p);
   // help toward a pin only once you clearly mean it (a real drag, or a flick), and never back to the pin you are on
@@ -137,7 +139,7 @@ function tick(dt){const P=G.P,env=G.env,st=G.st;G.t+=dt;env.time+=dt;st.t+=dt;up
     if(m.k==='slam'&&m.pos.fall&&!m.sf){m.sf=1}if(m.k==='slam'&&!m.pos.fall&&m.sf){m.sf=0;if(abs(m.pos.x-P.x)<330&&abs(m.pos.y-P.y)<480){A.sfx('hammer');G.cam.shake=max(G.cam.shake,3)}}}
   if(P.calm>0){P.calm=(P.path.length||P.st==='air')?min(P.calm,.9)-dt:P.calm-dt;for(const e of G.ents)if(!e.boss){if(e.t==='wasp'||e.t==='nymph')e.cd=max(e.cd||0,.5);else if(e.t==='cricket')e.tm=min(e.tm,.6)}}
   P.inv=max(0,P.inv-dt);P.hurtT=max(0,P.hurtT-dt);P.dance=max(0,P.dance-dt);
-  if(P.st==='gone'){if(P.respawn>0){P.respawn-=dt;if(P.respawn<=0){P.respawn=0;let s=P.safe;if(G.rise){if(G.rise.ck&&G.rise.ck.y<s.y)s=G.rise.ck;G.rise.y=s.y+CATCH}
+  if(P.st==='gone'){if(P.respawn>0){P.respawn-=dt;if(P.respawn<=0){P.respawn=0;let s=P.safe;if(G.rise){if(G.rise.ck&&G.rise.ck.y<s.y)s=G.rise.ck;G.rise.y=s.y+CATCH;G.rise.rest=2.5;G.rise.pace=0}
       const n=nearNode(env,s.x,s.y,90,n=>cling(env,n)&&n.mat!==WTOP);if(env.gd<0&&!n)env.gd=1;if(n)land(n,1);else{P.st='air';P.f={x:s.x,y:s.y,vx:0,vy:0,t:0}}P.inv=1.2;P.rx=P.x;P.ry=P.y;ring(P.x,P.y,'#fff');initLegs()}}}
   else if(P.st==='ground')ground(dt);else if(P.st==='air')air(dt);
   if(P.st==='gone')return;
@@ -175,20 +177,22 @@ function air(dt){const P=G.P,env=G.env,f=P.f;const wasWet=!!f.wet;let h=airStep(
   // watchdog: nothing may hang in the air for ever
   if(f.rope||f.wet||f.windy||hypot(f.x-(P.wx||0),f.y-(P.wy||0))>10){P.wt=0;P.wx=f.x;P.wy=f.y}else if((P.wt=(P.wt||0)+dt)>.9&&!h){P.wt=0;h={t:'hurt',n:null}}
 
-  if(!!f.wet!==wasWet){A.sfx('splash');for(let i=0;i<14;i++)G.parts.push({x:f.x+rnd(-12,12),y:f.y,vx:rnd(-70,70),vy:-rnd(60,220),l:.6,m:.6,c:'#cfe6ff',s:rnd(1,3)});P.anchor=null;P.dl=1}
+  if(!!f.wet!==wasWet){A.sfx('splash');for(let i=0;i<14;i++)G.parts.push({x:f.x+rnd(-12,12),y:f.y,vx:rnd(-70,70),vy:-rnd(60,220),l:.6,m:.6,c:'#cfe6ff',s:rnd(1,3)});P.anchor=null;P.dl=P.dl0=1}
   P.x=f.x;P.y=f.y;P.vx=f.vx;P.vy=f.vy;if(abs(f.vx)>20)P.face=sign(f.vx)*(env.gd);
   if(f.wet&&random()<.06)G.parts.push({x:f.x+rnd(-6,6),y:f.y-6,vx:rnd(-8,8),vy:-50,l:1,m:1,c:'rgba(190,220,255,.6)',s:rnd(1,3)});
-  if(f.windy){P.dl=1;P.anchor=null;if(random()<.05)A.sfx('wind')}
+  if(f.windy){P.dl=P.dl0=1;P.anchor=null;if(random()<.05)A.sfx('wind')}
   P.nx=damp(P.nx,clamp(-f.vx/500,-.5,.5),6,dt);P.ny=damp(P.ny,-env.gd,6,dt);
   if(f.y>env.H+80||f.y<-80||f.x<-80||f.x>env.W+80){hurt('pit');return}
   if(h){if(h.t==='hurt'){hurt('pit');return}land(h.n)}}
 function pressKey(m){A.note([0,1,2,3,4][m.n]+3,.6,'key');ring(m.pos.x,m.pos.y-m.hh,'#fff');G.hist.push(m.n+1);if(G.hist.length>12)G.hist.shift();G.sound={x:m.pos.x,y:m.pos.y,t:G.t};
   if(G.room.id==='p1'&&!G.st.flags.lamb&&G.hist.slice(-7).join('')==='3212333'){G.st.flags.lamb=1;A.chord();UI.toast('everywhere that Mary went','something overhead unlocks.');G.after={t:.8,f:()=>{rebuild();save()}}}}
 const CATCH=430; // how far below you it starts again after it has touched you
-function rise(dt){const P=G.P,r=G.rise,env=G.env,low=G.vh/2+70;if(!r.on){if(r.ck||P.y<env.H-20*T){r.on=1;G.cam.shake=8;buzz(60);UI.title('The Quiet','it is coming up after you. climb.');A.boss(1)}else return}
-  // it never falls further behind than the bottom edge of the screen, so whenever you stop you see it arrive
-  r.y=min(r.y,G.cam.y+low+60);const gap=r.y-P.y;r.y-=(17+clamp((gap-150)*.17,0,60))*dt; // hurries when far off, creeps when close: frightening before it is deadly
- if(P.y>r.y-6&&P.st!=='gone')hurt('pit');
+function rise(dt){const P=G.P,r=G.rise,env=G.env;if(!r.on){if(r.ck||P.y<env.H-20*T){r.on=1;G.cam.shake=8;buzz(60);UI.title('The Quiet','it is coming up after you. climb.');A.boss(1)}else return}
+  // its edge is never quite off the bottom of the screen, it learns how fast you climb, and slowing time to aim does not slow it as much as you
+  dt*=clamp(.5/(G.ts||1),1,3);const g=P.st==='ground',up=g?max(0,(r.best??P.y)-P.y):0;if(g)r.best=min(r.best??P.y,P.y);r.pace=damp(r.pace||0,up/dt,.25,dt);
+  r.ref=g?P.y:r.ref??P.y;const lim=r.ref+max(290,G.vh/2-75); // only height you have landed on counts, so a leap that comes back down costs nothing
+  r.rest=max(0,(r.rest||0)-dt);if(r.y>lim&&!r.rest)r.y=damp(r.y,lim,4,dt);const gap=r.y-P.y;r.y-=(17+clamp((gap-150)*.17,0,60)*clamp(r.pace/50,1,2.6))*dt; // hurries when far off, creeps when close: frightening before it is deadly
+  if(P.y>r.y-6&&P.st!=='gone')hurt('pit');
   for(const s of env.strands)if(min(s.ay,s.by)>r.y&&!(P.n&&P.n.s===s)){fadeStrand(s);break}}
 // ---------- gestures: one thumb ----------
 function s2w(x,y){const c=G.cam;let dx=(x-G.vw/2),dy=(y-G.vh/2);const C=cos(-c.rot),S=sin(-c.rot);return[c.x+dx*C-dy*S,c.y+dx*S+dy*C]}
@@ -201,7 +205,7 @@ function gesture(real){const I=G.I,P=G.P;if(!I||P.st==='gone')return;const held=
     else if(P.st==='air'&&st.ab.swing&&held>.1)I.mode='swing';
     else if(P.st==='ground'&&held>.2)I.mode='hold'}
   if(I.mode==='swing'&&P.st==='air'&&!f.rope&&!I.roped){const dx=wx-f.x,dy=wy-f.y,l=hypot(dx,dy)||1,d=ray(G.env,f.x,f.y,dx/l,dy/l,T*10);
-    if(d>12){const n=nearNode(G.env,f.x+dx/l*d,f.y+dy/l*d,30);if(anchorable(n)){f.rope={x:n.x,y:n.y,L:d,n};I.roped=1;P.anchor=n;P.dl=st.sibs.length>=42?2:1;A.sfx('rope');ring(n.x,n.y,'#fff',20);buzz(8)}}
+    if(d>12){const n=nearNode(G.env,f.x+dx/l*d,f.y+dy/l*d,30);if(anchorable(n)){f.rope={x:n.x,y:n.y,L:d,n};I.roped=1;P.anchor=n;P.dl=P.dl0=st.sibs.length>=42?2:1;A.sfx('rope');ring(n.x,n.y,'#fff',20);buzz(8)}}
     if(!I.roped&&!I.fz){I.fz=1;A.sfx('fizz');G.parts.push({line:1,x:f.x,y:f.y,x2:f.x+dx/l*(d||T*9),y2:f.y+dy/l*(d||T*9),vx:0,vy:0,l:.25,m:.25,c:'#fff',s:1})}}
   if(I.mode==='swing'&&P.st==='ground'){I.mode='hold'}
   if(I.mode==='hold'&&P.st==='ground'){I.rp=(I.rp||0)-real;if(I.rp<=0){I.rp=.11;walkTo(wx,wy,1)}}
@@ -235,7 +239,7 @@ function talk(e){const a=AUNT[e.who],st=G.st;if(!st.met[e.who]){st.met[e.who]=1;
   else{UI.say(e.who,a.hints?a.hints(G):a.after,a.hints&&(()=>{if(G.st.flags.sung&&G.st.flags.reunion){startReunion();return}const g=goalRoom(G);if(g&&G.st.hint!==g){G.st.hint=g;UI.toast('she pricks a hole in your map','the light comes through where she means.');save()}}))}}
 // ---------- camera ----------
 function camTarget(){const P=G.P,env=G.env;let x=P.st==='gone'?P.x:P.rx||P.x,y=P.st==='gone'?P.y:P.ry||P.y;const I=G.I;y-=30*env.gd;
-  if(I&&I.mode==='aim'&&I.sim){const p=I.sim.pts,ex=p[p.length-2],ey=p[p.length-1];x+=clamp((ex-x)*.4,-130,130);y+=clamp((ey-y)*.45,-240,240)}else if(P.st==='air'&&P.f){y+=clamp(P.f.vy*.12,-60,90);x+=clamp(P.f.vx*.1,-50,50)}
+  if(I&&I.mode==='aim'&&I.sim){const p=I.sim.pts,ex=p[p.length-2],ey=p[p.length-1];x+=clamp((ex-x)*.4,-130,130);y+=clamp((ey-y)*.45,G.rise?-100:-240,240)}else if(P.st==='air'&&P.f){y+=clamp(P.f.vy*.12,-60,90);x+=clamp(P.f.vx*.1,-50,50)}
   const hw=G.vw/2,hh=G.vh/2;if(G.room.id==='s3'&&!G.st.flags.sung){const q=x-env.W/2,m=max(0,hw-50);x=env.W/2+sign(q)*max(0,abs(q)-m)} // hold the duel centred, but never lose sight of her
   x=env.W<=G.vw?env.W/2:clamp(x,hw,env.W-hw);y=env.H<=G.vh?env.H/2:clamp(y,hh,env.H-hh);return{x,y}}
 function camera(dt){if(!G.P)return;const c=G.cam,t=camTarget();c.x=damp(c.x,t.x,7,dt);c.y=damp(c.y,t.y,7,dt);c.shake=max(0,c.shake-dt*30);c.rot=damp(c.rot,G.env.gd<0?PI:0,6,dt);if(abs(c.rot)<.002)c.rot=0}

@@ -34,6 +34,7 @@
 - **A sister sat under needles** in Goblet Shelf with too little room to reach her unhurt. `tools/pricks.js` now measures the clearance on the way to every sister.
 - **There was one dance gate, and it could be walked round.** It is sealed, and there are four more, one in each other region (`tools/dancegates.js` checks that shut means shut).
 - **The final chase never ran.** Its switch was set on the wrong object, so the Reeling Room was an empty climb with an inert checkpoint in the middle. The bot finished regardless and nothing checked that it was being chased. Fixed, retuned and made visible; `tools/chase.js` measures it and `tools/t27.js` shows it.
+- **Then it was too easy, above all with the third leap.** The tide was tuned to a slow bot. It now stays in view, matches the climber's pace, counts only height landed on, and is not frozen by aiming. The 42-sister third leap is a short hop (three leaps reach 16 tiles, was about 20).
 
 ## Final numbers (first release, before the player's reports)
 - Solver: 55/55 rooms, 59/59 in-room sisters. Hang hunt: 55/55 rooms clean.
